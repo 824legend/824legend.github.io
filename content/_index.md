@@ -10,7 +10,14 @@ sections:
     id: profile
     content:
       username: me
-      text: 我研究量化选股与市场微观结构，曾在易方达基金、深圳证券交易所和星云至恒私募基金实习。我关注的问题是，考虑成交限制和交易成本后，选股信号还能保留多少收益？
+      text: 我关注金融市场中的价格形成、证券选择与资产配置。在易方达基金、深圳证券交易所和星云至恒私募基金实习期间，我研究过交易规则如何影响市场流动性，也用历史数据检验选股信号、比较可转债的投资价值，并分析多资产组合的风险。
+      research_interests:
+        - topic: 市场微观结构
+          detail: 从订单流、涨跌幅限制和收盘竞价研究价格形成与流动性。
+        - topic: 量化投资与金融工程
+          detail: 用量价信号和多因子模型选股，在回测中考虑成交限制与交易成本。
+        - topic: 固定收益与资产配置
+          detail: 结合估值和正股特征筛选可转债，用风险平价模型研究不同资产的风险贡献。
       button:
         text: 下载简历
         url: uploads/resume.pdf
@@ -39,11 +46,6 @@ sections:
       layout: cards
       animate: false
 
-  - block: research-projects
-    id: projects
-    content:
-      title: 科研与项目经历
-
   - block: markdown
     content:
       title: '研究方向'
@@ -65,15 +67,15 @@ sections:
       date_format: '2006年1月'
       # Education or Experience section first?
       is_education_first: true
-  - block: resume-skills
-    content:
-      title: 专业技能
-      username: me
   - block: honors-list
     id: section-resume-awards
     content:
       title: 奖项与荣誉
       username: me
+  - block: research-projects
+    id: projects
+    content:
+      title: 科研与项目经历
   - block: collection
     id: papers
     content:
@@ -94,5 +96,9 @@ sections:
           - publications
         exclude_featured: false
     design:
-      view: citation      
+      view: citation
+  - block: resume-skills
+    content:
+      title: 专业技能
+      username: me
 ---

@@ -23,7 +23,16 @@
 </div>
 <div class="profile-facts"><div class="folio-wrap profile-facts-inner">
   <div><h2>教育背景</h2>
-    {{ range $person.education }}<p><strong>{{ .institution }}</strong> · {{ .degree }} <small>{{ .year }}</small></p>{{ end }}
+    {{ range $person.education }}
+      <div class="profile-degree">
+        <p><strong>{{ .institution }}</strong> · {{ .degree }} <small>{{ .year }}</small></p>
+        {{ with .summary }}<p class="profile-standing">{{ index (split (strings.TrimSpace .) "\n") 0 | markdownify }}</p>{{ end }}
+      </div>
+    {{ end }}
   </div>
-  <div><h2>研究兴趣</h2><ul>{{ range $person.interests }}<li>{{ . }}</li>{{ end }}</ul></div>
+  <div><h2>研究兴趣</h2>
+    <dl class="profile-interests">
+      {{ range $content.research_interests }}<div><dt>{{ .topic }}</dt><dd>{{ .detail }}</dd></div>{{ end }}
+    </dl>
+  </div>
 </div></div>

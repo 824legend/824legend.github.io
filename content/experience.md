@@ -18,10 +18,6 @@ sections:
       date_format: '2006年1月'
       # Education or Experience section first?
       is_education_first: true
-  - block: resume-skills
-    content:
-      title: 专业技能
-      username: me
   - block: honors-list
     id: section-resume-awards
     content:
@@ -30,5 +26,9 @@ sections:
   - block: resume-languages
     content:
       title: 语言能力
+      username: me
+  - block: resume-skills
+    content:
+      title: 专业技能
       username: me
 ---
