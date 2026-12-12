@@ -1,0 +1,29 @@
+{{ $content := .wcBlock.content }}
+{{ $person := partial "functions/get_author_profile" $content.username }}
+<div class="folio-wrap profile-layout">
+  <div class="profile-name">
+    <p class="profile-affiliation">{{ range $person.affiliations }}<a href="{{ .url }}">{{ .name }}</a>{{ end }} · {{ $person.role }}</p>
+    <h1>{{ $person.title }} <span lang="en">{{ $person.name_alternate }}</span></h1>
+  </div>
+  {{ with $person.avatar }}
+    {{ $photo := .Resize "480x webp q86" }}
+    <figure class="profile-portrait"><img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="{{ $person.title }}" fetchpriority="high"></figure>
+  {{ end }}
+  <div class="profile-copy">
+    <p>{{ $content.text }}</p>
+    <div class="profile-actions">
+      {{ with $content.button }}<a class="profile-download" href="{{ .url | relURL }}">{{ partial "functions/get_icon" (dict "name" "hero/arrow-down-tray") }}{{ .text }}</a>{{ end }}
+      <a class="profile-projects" href="#projects">浏览研究项目 <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="profile-contact">
+      {{ range $person.links }}<a href="{{ .url | safeURL }}">{{ partial "functions/get_icon" (dict "name" .icon) }}{{ .label }}</a>{{ end }}
+      {{ with $person.pronouns }}<span lang="en">{{ . }}</span>{{ end }}
+    </div>
+  </div>
+</div>
+<div class="profile-facts"><div class="folio-wrap profile-facts-inner">
+  <div><h2>教育背景</h2>
+    {{ range $person.education }}<p><strong>{{ .institution }}</strong> · {{ .degree }} <small>{{ .year }}</small></p>{{ end }}
+  </div>
+  <div><h2>研究兴趣</h2><ul>{{ range $person.interests }}<li>{{ . }}</li>{{ end }}</ul></div>
+</div></div>

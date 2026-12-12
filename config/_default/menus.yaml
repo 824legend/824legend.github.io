@@ -7,20 +7,12 @@ main:
   - name: 简介
     url: /
     weight: 10
-
-
-  - name: 经历
-    url: experience/
-    weight: 11
-    
-
-  - name: 项目
-    url: /#projects
-    weight: 29
-
-  - name: 项目展示
+  - name: 研究项目
     url: projects/
+    weight: 20
+  - name: 经历与荣誉
+    url: experience/
     weight: 30
   - name: 论文
     url: /#papers
-    weight: 31
+    weight: 40

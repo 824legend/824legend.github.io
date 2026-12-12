@@ -1,0 +1,19 @@
+{{ $person := partial "functions/get_author_profile" .wcBlock.content.username }}
+{{ $previousYear := "" }}
+<div class="folio-wrap honors">
+  <h2>{{ .wcBlock.content.title }}</h2>
+  <ol>
+    {{ range sort $person.awards "date" "desc" }}
+      {{ $date := time.AsTime .date }}
+      {{ $year := $date.Format "2006" }}
+      <li{{ if ne $year $previousYear }} class="honors-year-start"{{ end }}>
+        <time datetime="{{ $date.Format "2006-01" }}" aria-label="{{ $date.Format "2006年1月" }}">
+          {{ if ne $year $previousYear }}<strong>{{ $year }}</strong>{{ end }}
+          <span>{{ $date.Format "1月" }}</span>
+        </time>
+        <div><h3>{{ .title }}</h3><p>{{ .awarder }}{{ with .summary }} · {{ . }}{{ end }}</p></div>
+      </li>
+      {{ $previousYear = $year }}
+    {{ end }}
+  </ol>
+</div>

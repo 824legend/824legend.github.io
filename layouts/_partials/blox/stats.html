@@ -9,32 +9,17 @@
 {{ if isset $design "animate" }}{{ $animate = $design.animate }}{{ end }}
 {{ $gradient := $design.numbers_gradient | default false }}
 
-<div class="py-8 sm:py-12 lg:py-16 custom-stats" data-animate="{{ $animate }}">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    {{ if or $content.title $content.text }}
-    <div class="text-center mb-12 lg:mb-16">
-      {{ with $content.title }}<h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white tracking-tight mb-4">{{ . | markdownify }}</h2>{{ end }}
-      {{ with $content.text }}<p class="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">{{ . | markdownify }}</p>{{ end }}
-    </div>
-    {{ end }}
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 {{ if eq $count 1 }}lg:grid-cols-1{{ else if eq $count 2 }}lg:grid-cols-2{{ else if eq $count 3 }}lg:grid-cols-3{{ else }}lg:grid-cols-4{{ end }} gap-6 lg:gap-8">
+<div class="folio-metrics custom-stats" data-animate="{{ $animate }}">
+  <div class="folio-wrap">
+    {{ with $content.title }}<h2 class="sr-only">{{ . }}</h2>{{ end }}
+    {{ with $content.text }}<p>{{ . }}</p>{{ end }}
+    <div class="metric-grid" style="--metric-count: {{ math.Min $count 4 }}">
       {{ range $items }}
-      <div class="stats-item group relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden border border-gray-100 dark:border-gray-700 hover:border-primary-200 dark:hover:border-primary-800">
-        <div class="absolute inset-0 bg-gradient-to-br from-primary-50 to-transparent dark:from-primary-900/20 dark:to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-        <div class="relative p-8 text-center">
-          {{ with .icon }}
-          <div class="inline-flex items-center justify-center w-20 h-20 mb-6 bg-primary-100 dark:bg-primary-900/50 rounded-xl group-hover:scale-110 transition-transform duration-300">
-            {{ partial "functions/get_icon" (dict "name" . "attributes" "class=\"w-10 h-10 text-primary-600 dark:text-primary-400\"") }}
-          </div>
-          {{ end }}
-          <div class="mb-3 min-w-0">
-            <h3 class="stat-number text-3xl sm:text-4xl lg:text-5xl xl:text-5xl font-black {{ if $gradient }}bg-gradient-to-br from-primary-600 via-primary-500 to-secondary-500 dark:from-primary-400 dark:via-primary-300 dark:to-secondary-400 bg-clip-text text-transparent{{ else }}text-gray-900 dark:text-white{{ end }} leading-tight whitespace-nowrap transition-colors duration-300">{{ .statistic | markdownify }}</h3>
-          </div>
-          <p class="text-sm sm:text-base font-medium text-gray-600 dark:text-gray-300 leading-relaxed group-hover:text-gray-700 dark:group-hover:text-gray-200 transition-colors duration-300">{{ .description | markdownify }}</p>
-          {{ with .sub_metric }}<p class="mt-2 text-xs text-gray-500 dark:text-gray-400">{{ . }}</p>{{ end }}
+        <div class="stats-item">
+          <h3 class="stat-number{{ if $gradient }} bg-gradient-to-br from-primary-600 to-secondary-500 bg-clip-text text-transparent{{ end }}">{{ .statistic | markdownify }}</h3>
+          <p>{{ .description | markdownify }}</p>
+          {{ with .sub_metric }}<small>{{ . }}</small>{{ end }}
         </div>
-      </div>
       {{ end }}
     </div>
   </div>

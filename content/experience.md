@@ -22,7 +22,8 @@ sections:
     content:
       title: 专业技能
       username: me
-  - block: resume-awards
+  - block: honors-list
+    id: section-resume-awards
     content:
       title: 奖项与荣誉
       username: me
