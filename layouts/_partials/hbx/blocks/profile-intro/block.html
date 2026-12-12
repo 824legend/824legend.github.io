@@ -25,7 +25,10 @@
   <div><h2>教育背景</h2>
     {{ range $person.education }}
       <div class="profile-degree">
-        <p><strong>{{ .institution }}</strong> · {{ .degree }} <small>{{ .year }}</small></p>
+        <p class="profile-degree-title">
+          <span><strong>{{ .institution }}</strong> · {{ .degree }}</span>
+          <small>{{ .year }}</small>
+        </p>
         {{ with .summary }}<p class="profile-standing">{{ index (split (strings.TrimSpace .) "\n") 0 | markdownify }}</p>{{ end }}
       </div>
     {{ end }}
