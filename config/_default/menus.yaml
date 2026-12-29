@@ -4,7 +4,7 @@
 #   The weight parameter defines the order that the links will appear in.
 
 main:
-  - name: 简介
+  - name: 首页
     url: /
     weight: 10
   - name: 研究项目
@@ -16,3 +16,6 @@ main:
   - name: 论文
     url: /#papers
     weight: 40
+  - name: 金融之外
+    url: /#beyond
+    weight: 50

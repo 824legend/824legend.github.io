@@ -19,9 +19,9 @@ hugoblox:
     # Schema.org type for structured data
     type: person # person | organization | local_business
     # Short tagline displayed on your site
-    tagline: "金融专硕硕士研究生 | 量化金融研究"
+    tagline: "金融研究与个人作品"
     # Site meta description for search engines and social sharing
-    description: "曾磊的个人简历网站 — 厦门大学经济学院金融专硕硕士研究生，研究方向涵盖量化金融、金融工程与固定收益证券。"
+    description: "曾磊，厦门大学经济学院金融硕士研究生。这里记录我在证券研究、市场微观结构和资产配置方面的工作，以及金融之外的生活。"
     # Social accounts (used for meta tags like Twitter Cards)
     social:
       twitter: "" # Twitter/X handle for Twitter Cards (without @)
@@ -94,7 +94,7 @@ hugoblox:
     # Feature toggles
     search: true
     theme_toggle: true
-    theme_picker: true
+    theme_picker: false
     language_switcher: true
     # Call-to-action button
     cta:

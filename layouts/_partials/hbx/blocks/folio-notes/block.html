@@ -1,0 +1,45 @@
+{{ $content := .wcBlock.content }}
+<div class="folio-wrap">
+  <section class="folio-section">
+    <header class="shelf-heading"><h2>实习经历</h2>
+      {{ with site.GetPage "/experience" }}<a href="{{ .RelPermalink }}">完整经历与荣誉 ↗</a>{{ end }}
+    </header>
+    {{ range $content.internships }}
+      <div class="folio-job">
+        <h3>{{ .institution }}</h3>
+        <div><strong>{{ .role }}</strong><p>{{ .work }}</p></div>
+        <span>{{ .period }}</span>
+      </div>
+    {{ end }}
+  </section>
+  <section class="folio-section folio-split">
+    <h2>教育与荣誉</h2>
+    <div>
+      {{ range hugo.Data.authors.me.education }}
+        <div class="folio-degree"><h3>{{ .institution }} · {{ .degree }}</h3><span>{{ .year }}</span></div>
+        <p>{{ index (split .summary "\n") 0 | markdownify }}</p>
+      {{ end }}
+      <p>本硕两次获得国家奖学金，获鸿儒奖学金、两次全国大学生数学竞赛一等奖和两次“中金所杯”二等奖。</p>
+    </div>
+  </section>
+  <section class="folio-section folio-split" id="papers">
+    <h2>学术论文</h2>
+    <div>
+      {{ range (where site.RegularPages "Section" "publications").ByDate.Reverse }}
+        <article>
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }} ↗</a></h3>
+          <p>《{{ .Params.publication.name }}》 · {{ .Date.Format "2006年1月" }}{{ with .Params.contribution }} · {{ . }}{{ end }}</p>
+          <p>{{ .Params.summary }}</p>
+        </article>
+      {{ end }}
+    </div>
+  </section>
+</div>
+<section id="beyond">
+  <div class="folio-wrap folio-section folio-split">
+    <h2>金融之外</h2>
+    <div class="folio-interests">
+      {{ range $content.interests }}<div><h3>{{ .title }}</h3><p>{{ .text }}</p></div>{{ end }}
+    </div>
+  </div>
+</section>

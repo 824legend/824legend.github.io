@@ -1,19 +1,27 @@
 {{ $page := .wcPage }}
 {{ $projects := where site.RegularPages "Section" "projects" }}
+{{ $projects = $projects.ByDate.Reverse }}
+{{ with .wcBlock.content.selection }}
+  {{ $projects = slice }}
+  {{ range . }}
+    {{ with site.GetPage (printf "/projects/%s" .) }}
+      {{ $projects = $projects | append . }}
+    {{ else }}
+      {{ errorf "Missing selected project: %s" . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
 <div class="folio-wrap project-shelf">
   <header class="shelf-heading">
     {{ if $page.IsHome }}<h2>{{ .wcBlock.content.title }}</h2>{{ else }}<h1>{{ .wcBlock.content.title }}</h1>{{ end }}
     {{ if $page.IsHome }}{{ with site.GetPage "/projects" }}<a href="{{ .RelPermalink }}">全部项目 <span aria-hidden="true">↗</span></a>{{ end }}{{ end }}
   </header>
   <div class="research-grid">
-    {{ range $i, $project := $projects.ByDate.Reverse }}
-      <article class="research-card{{ if eq $i 0 }} research-lead{{ end }}">
-        {{ with $project.Resources.GetMatch "featured*" }}
-          {{ $small := .Resize "480x webp q82" }}{{ $large := .Resize "960x webp q84" }}
-          <a class="research-cover" href="{{ $project.RelPermalink }}" aria-label="{{ $project.Title }}" tabindex="-1">
-            <img src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} 480w, {{ $large.RelPermalink }} 960w" sizes="(max-width: 640px) 94vw, {{ if eq $i 0 }}(max-width: 1200px) 51vw, 590px{{ else }}(max-width: 900px) 46vw, 365px{{ end }}" width="{{ $large.Width }}" height="{{ $large.Height }}" alt="" loading="lazy" decoding="async">
-          </a>
-        {{ end }}
+    {{ range $project := $projects }}
+      <article class="research-card">
+        <a class="research-cover diagram" href="{{ $project.RelPermalink }}" aria-label="{{ $project.Title }}" tabindex="-1">
+          {{ partial "folio-diagram" ($project.Params.diagram | default "factors") }}
+        </a>
         <div class="research-copy">
           <div class="research-meta">
             {{ range first 1 ($project.GetTerms "tags") }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
@@ -21,7 +29,7 @@
           </div>
           {{ $heading := cond $page.IsHome "h3" "h2" }}
           {{ printf "<%s class=\"research-title\">" $heading | safeHTML }}<a href="{{ $project.RelPermalink }}">{{ $project.Title }} <span aria-hidden="true">↗</span></a>{{ printf "</%s>" $heading | safeHTML }}
-          <p>{{ $project.Summary | plainify }}</p>
+          <p>{{ $project.Params.question | default ($project.Summary | plainify) }}</p>
         </div>
       </article>
     {{ end }}

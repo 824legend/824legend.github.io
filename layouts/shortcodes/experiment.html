@@ -1,0 +1,20 @@
+{{ $chart := .Get 0 }}
+<figure class="experiment" data-chart="{{ $chart }}">
+  {{ if eq $chart "fees" }}
+    <figcaption>不同费率下的模拟年化收益率</figcaption>
+    <label>转债池 <select><option>全市场</option><option>上交所</option></select></label>
+    <label>手续费 <select><option>不计费用</option><option>万分之一</option><option>万分之五</option></select></label>
+  {{ else if eq $chart "limits" }}
+    <figcaption>深市风险警示股票的涨跌停频率</figcaption>
+    <label>观察时点 <select><option>收盘封板</option><option>盘中触及</option></select></label>
+  {{ else if eq $chart "risk" }}
+    <figcaption>资金权重与组合方差贡献 · 模拟示例</figcaption>
+    <label>股票资金占比 <input type="range" min="0" max="100" value="50"><output>50%</output></label>
+    <button type="button">风险均分</button>
+  {{ else if eq $chart "flow" }}
+    <figcaption>卖一档的 600 手去了哪里？ · 模拟示例</figcaption>
+    <label>事件 <select><option>全部成交</option><option>全部撤单</option><option>部分成交后撤单</option></select></label>
+  {{ end }}
+  <div class="chart-result" aria-live="polite"></div>
+  <noscript>启用 JavaScript 可切换图表情景。主要结论见正文。</noscript>
+</figure>

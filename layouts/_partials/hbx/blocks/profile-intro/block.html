@@ -2,7 +2,7 @@
 {{ $person := partial "functions/get_author_profile" $content.username }}
 <div class="folio-wrap profile-layout">
   <div class="profile-name">
-    <p class="profile-affiliation">{{ range $person.affiliations }}<a href="{{ .url }}">{{ .name }}</a>{{ end }} · {{ $person.role }}</p>
+    <p class="profile-affiliation">{{ range $person.affiliations }}<a href="{{ .url }}">{{ .name }}</a>{{ end }} · 2027 届金融硕士</p>
     <h1>{{ $person.title }} <span lang="en">{{ $person.name_alternate }}</span></h1>
   </div>
   {{ with $person.avatar }}
@@ -10,32 +10,15 @@
     <figure class="profile-portrait"><img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="{{ $person.title }}" fetchpriority="high"></figure>
   {{ end }}
   <div class="profile-copy">
+    <h2>{{ $content.focus }}</h2>
     <p>{{ $content.text }}</p>
     <div class="profile-actions">
+      <a class="profile-projects" href="#projects">查看精选研究 <span aria-hidden="true">↓</span></a>
       {{ with $content.button }}<a class="profile-download" href="{{ .url | relURL }}">{{ partial "functions/get_icon" (dict "name" "hero/arrow-down-tray") }}{{ .text }}</a>{{ end }}
-      <a class="profile-projects" href="#projects">浏览研究项目 <span aria-hidden="true">↓</span></a>
     </div>
     <div class="profile-contact">
       {{ range $person.links }}<a href="{{ .url | safeURL }}">{{ partial "functions/get_icon" (dict "name" .icon) }}{{ .label }}</a>{{ end }}
-      {{ with $person.pronouns }}<span lang="en">{{ . }}</span>{{ end }}
+      <span>硕士专业排名 <strong>1 / 93</strong></span>
     </div>
   </div>
 </div>
-<div class="profile-facts"><div class="folio-wrap profile-facts-inner">
-  <div><h2>教育背景</h2>
-    {{ range $person.education }}
-      <div class="profile-degree">
-        <p class="profile-degree-title">
-          <span><strong>{{ .institution }}</strong> · {{ .degree }}</span>
-          <small>{{ .year }}</small>
-        </p>
-        {{ with .summary }}<p class="profile-standing">{{ index (split (strings.TrimSpace .) "\n") 0 | markdownify }}</p>{{ end }}
-      </div>
-    {{ end }}
-  </div>
-  <div><h2>研究兴趣</h2>
-    <dl class="profile-interests">
-      {{ range $content.research_interests }}<div><dt>{{ .topic }}</dt><dd>{{ .detail }}</dd></div>{{ end }}
-    </dl>
-  </div>
-</div></div>

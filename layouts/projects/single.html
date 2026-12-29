@@ -1,0 +1,43 @@
+{{ define "main" }}
+<article class="study" data-pagefind-body>
+  <header class="study-head">
+    <div class="folio-wrap">
+      <div>
+        <a href="{{ "projects/" | relURL }}">← 全部研究项目</a>
+        <h1 data-pagefind-meta="title">{{ .Title }}</h1>
+        <p>{{ .Params.organization }} · {{ .Params.period | default (.Date.Format "2006.01") }}</p>
+      </div>
+      {{ with .Params.diagram }}{{ partial "folio-diagram" . }}{{ end }}
+    </div>
+  </header>
+  <div class="folio-wrap study-layout">
+    <details class="compact-toc" data-pagefind-ignore>
+      <summary>本文目录</summary>{{ replace .TableOfContents "TableOfContents" "CompactContents" | safeHTML }}
+    </details>
+    <aside data-pagefind-ignore>
+      <strong>本文目录</strong>
+      {{ .TableOfContents }}
+    </aside>
+    <div class="study-body">
+      {{ with .Params.finding }}
+        <div class="study-brief">
+          <strong>项目速览</strong>
+          <p>{{ . }}</p>
+          {{ with $.Params.contribution }}<div><b>我的工作</b>　{{ . }}</div>{{ end }}
+        </div>
+      {{ end }}
+      {{ .Content }}
+      {{ with .Params.sources }}<small class="study-source">资料依据　{{ . }}</small>{{ end }}
+      {{ with .Params.readnext }}
+      <nav class="study-next" aria-label="延伸阅读" data-pagefind-ignore>
+        <strong>延伸阅读</strong>
+        {{ range . }}{{ with site.GetPage (printf "/projects/%s" .) }}
+          <a href="{{ .RelPermalink }}">{{ .Title }} ↗</a>
+        {{ end }}{{ end }}
+      </nav>
+      {{ end }}
+    </div>
+  </div>
+</article>
+{{ if .HasShortcode "experiment" }}{{ with resources.Get "js/study.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}{{ end }}
+{{ end }}
